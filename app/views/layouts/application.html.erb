@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "School Manager" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+  :root {
+    --accent-color: #0d6efd;
+    --topbar-bg: purple;
+  }
+
+  .bg-purple {
+  background-color: #6f42c1 !important;
+  color: white !important;
+}
+
+  body {
+    background-color: #f1f5f9;
+    font-family: "Poppins", sans-serif;
+    padding-top: 70px;
+  }
+
+  .navbar {
+    font-family: "Poppins", sans-serif;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+  }
+
+  .navbar-brand img {
+    height: 36px;
+    width: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .main-content {
+    margin-left: 0;
+    margin-top: 70px;
+    padding: 1.5rem;
+    background-color: #f8fafc;
+    min-height: calc(100vh - 70px);
+  }
+
+  .main-content .bg-light {
+    background: white !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+  }
+
+  .navbar-dark .nav-link {
+    color: rgba(255,255,255,0.85);
+    transition: color 0.2s ease-in-out, border-bottom 0.2s;
+  }
+
+  .navbar-dark .nav-link:hover,
+  .navbar-dark .nav-link.active {
+    color: #fff !important;
+    border-bottom: 2px solid #fff;
+  }
+
+  .alert {
+    border-radius: 10px;
+  }
+
+  .modal-content {
+    border-radius: 12px;
+  }
+
+  .modal-body p {
+    font-size: 0.95rem;
+  }
+
+  .btn-danger {
+    background-color: #dc3545 !important;
+  }
+</style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: var(--topbar-bg); z-index: 1030;">
+          <div class="container-fluid justify-content-between">
+            <a class="navbar-brand d-flex align-items-center text-white fw-semibold fs-4" href="#">
+              <%= image_tag("logo.png", alt: "Logo", class: "me-2", style: "height: 40px; width: auto;") %>
+              School Manager
+            </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav"
+          aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center" id="topNav">
+          <ul class="navbar-nav mb-2 mb-lg-0 d-flex flex-row flex-wrap justify-content-center gap-4">
+            <li class="nav-item">
+              <%= link_to students_path, class: "nav-link #{'active' if controller_name == 'students'}" do %>
+                <i class="bi bi-person-circle me-1"></i> Students
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to subjects_path, class: "nav-link #{'active' if controller_name == 'subjects'}" do %>
+                <i class="bi bi-journal-check me-1"></i> Subjects
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to sections_path, class: "nav-link #{'active' if controller_name == 'sections'}" do %>
+                <i class="bi bi-diagram-3 me-1"></i> Sections
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to classlists_path, class: "nav-link #{'active' if controller_name == 'classlists'}" do %>
+                <i class="bi bi-card-list me-1"></i> Classlists
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to teachers_path, class: "nav-link #{'active' if controller_name == 'teachers'}" do %>
+                <i class="bi bi-person-workspace me-1"></i> Teachers
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to staffs_path, class: "nav-link #{'active' if controller_name == 'staffs'}" do %>
+                <i class="bi bi-person-walking me-1"></i> Staffs
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to departments_path, class: "nav-link #{'active' if controller_name == 'departments'}" do %>
+                <i class="bi bi-building me-1"></i> Departments
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to guardians_path, class: "nav-link #{'active' if controller_name == 'guardians'}" do %>
+                <i class="bi bi-person-hearts me-1"></i> Guardians
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to student_guardians_path, class: "nav-link #{'active' if controller_name == 'student_guardians'}" do %>
+                <i class="bi bi-person-plus-fill me-1"></i> Student-Guardians
+              <% end %>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <% flash.each do |key, message| %>
+        <div class="alert alert-<%= key == "notice" ? "success" : "danger" %> alert-dismissible fade show" role="alert">
+          <%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+
+      <div class="bg-light p-4 rounded-4">
+        <%= yield %>
+      </div>
+    </div>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+
+
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-sm border border-danger-subtle p-2">
+      <div class="modal-header border-0 py-1">
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body text-center py-2">
+        <div class="d-flex align-items-center justify-content-center gap-3">
+          <i class="bi bi-exclamation-triangle-fill text-danger fs-2"></i>
+          <div class="text-start">
+            <p class="mb-1 fw-semibold">Are you sure you want to delete this student?</p>
+            <p class="text-secondary small mb-0">
+              This student will be deleted immediately. You can't undo this action.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer justify-content-center border-0 pt-1 pb-2">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteStudentForm" method="post" data-turbo="false" class="d-inline">
+          <input type="hidden" name="_method" value="delete">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
